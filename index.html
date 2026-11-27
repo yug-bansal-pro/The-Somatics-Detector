@@ -118,7 +118,7 @@ function buildSummary(sh, hip) {
   ];
   const flags = shBad + hipBad + gapBad;
   let verdict, vc;
-  if (flags === 0) { verdict = "RESULT: No noticeable asymmetry (demo range)"; vc = GREEN; }
+  if (flags === 0) { verdict = "RESULT: No noticeable asymmetry"; vc = GREEN; }
   else if (flags === 1) { verdict = "RESULT: Mild asymmetry - please re-check"; vc = YELLOW; }
   else { verdict = "RESULT: Noticeable asymmetry - consult a professional"; vc = RED; }
   return {lines, verdict, vc, sh, hip};
@@ -233,7 +233,6 @@ function onResults(r) {
     text(`Hip angle: ${result.hip.toFixed(2)} deg | slope ${slopeOf(result.hip).toFixed(3)}`, x + 15, y + 102, WHITE, 18);
     result.lines.forEach((l, i) => text(l.t, x + 15, y + 145 + i * 34, l.c, 21, true));
     text(result.verdict, x + 15, y + 262, result.vc, 20, true);
-    text("Demo screening only - not a medical diagnosis.", x + 15, y + 295, GREY, 16);
     text("Press Reset to retest.", x + 15, y + 318, GREY, 16);
   }
 }
